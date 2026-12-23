@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX `rooms_store_code_unique` ON `rooms` (`store_id`,`code`);
