@@ -34,9 +34,9 @@ export default function LoginPage() {
   };
 
   return (
-    <main className="min-h-screen bg-white p-6">
+    <main className="min-h-screen bg-[#F5F5F5] p-4">
       <div className="max-w-md mx-auto">
-        <h1 className="text-2xl font-bold text-[#14171F] mb-6">Login Pengguna</h1>
+        <h1 className="text-2xl font-bold text-[#14171F] mb-6">Masuk tim toko</h1>
 
         {error && (
           <div className="bg-red-100 text-red-800 p-4 rounded mb-4" role="alert">
@@ -81,15 +81,6 @@ export default function LoginPage() {
             {loading ? "Memeriksa..." : "Masuk"}
           </button>
         </form>
-
-        <div className="mt-6 text-sm text-gray-600 space-y-1">
-          <p className="font-medium text-[#14171F]">Akun demo (kata sandi: demo1234)</p>
-          <p>manajer@contoh.test — manajer</p>
-          <p>staf-lw@contoh.test — staf Living World</p>
-          <p>runner-lw@contoh.test — runner Living World</p>
-          <p>staf-ib@contoh.test — staf Icon Bali</p>
-          <p>runner-ib@contoh.test — runner Icon Bali</p>
-        </div>
       </div>
     </main>
   );

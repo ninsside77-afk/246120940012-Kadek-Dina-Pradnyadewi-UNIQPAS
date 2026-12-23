@@ -109,7 +109,7 @@ export default function AntreanPage() {
         <h1 className="text-2xl font-bold text-[#14171F] mt-2 mb-1">
           Ambil Nomor Antrean
         </h1>
-        <p className="text-gray-600 mb-6 text-sm">Gerai: <span className="font-medium">{gerai}</span> · Data simulasi</p>
+        <p className="text-gray-600 mb-6 text-sm">Gerai: <span className="font-medium">{gerai}</span></p>
 
         {error && (
           <div className="bg-red-100 text-red-800 p-4 rounded-lg mb-4" role="alert">{error}</div>

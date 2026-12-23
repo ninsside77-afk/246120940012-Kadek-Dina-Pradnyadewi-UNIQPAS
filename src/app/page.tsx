@@ -10,12 +10,9 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-[#F5F5F5] p-6">
       <div className="max-w-xl mx-auto">
-        <p className="text-xs font-medium uppercase tracking-wide text-gray-500 mb-1">
-          Prototipe · Data simulasi
-        </p>
-        <h1 className="text-3xl font-bold text-[#14171F] mb-2">Smart Fitting Room</h1>
-        <p className="text-gray-600 mb-8">
-          Antrean virtual dan tiket tukar fitting room. Pilih gerai untuk mencoba.
+        <p className="text-[#14171F] mb-2">Pantau Antrean & Size</p>
+        <p className="text-gray-600 mb-6">
+          Antrean fitting room dan tukar ukuran dari bilik.
         </p>
 
         <div className="space-y-3 mb-8">
@@ -48,14 +45,10 @@ export default function Home() {
 
         <Link
           href="/login"
-          className="flex items-center justify-center min-h-12 w-full bg-[#14171F] text-white rounded-lg font-medium"
+          className="text-sm text-gray-600 underline"
         >
-          Masuk sebagai Staf / Runner / Manajer
+          Masuk tim toko
         </Link>
-
-        <p className="mt-6 text-xs text-gray-500">
-          Akun demo: staf-lw@contoh.test, runner-lw@contoh.test, manajer@contoh.test · kata sandi demo1234
-        </p>
       </div>
     </main>
   );

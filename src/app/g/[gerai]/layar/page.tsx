@@ -38,7 +38,7 @@ export default function LayarPage() {
     <main className="min-h-screen bg-white p-6">
       <div className="max-w-5xl mx-auto">
         <p className="text-sm font-medium text-gray-500 uppercase tracking-wide">
-          Layar Antrean · {data?.store.name || gerai} · Data simulasi
+          Layar Antrean · {data?.store.name || gerai}
         </p>
 
         {error && <p className="mt-4 text-red-700">{error}</p>}

@@ -253,7 +253,7 @@ export default function StatusPage() {
               }`}
             >
               <p className="text-sm text-gray-600 mb-1">Nomor antrean kamu</p>
-              <p className="text-6xl font-extrabold tracking-tight text-[#D90000]">{ticket.number}</p>
+              <p className="bg-white rounded-[14px] border border-[#E1E4EA] p-2 inline-block text-8xl font-extrabold tracking-tight text-[#D90000]">{ticket.number}</p>
 
               {isCalled ? (
                 <div className="mt-4" role="status" aria-live="assertive">
