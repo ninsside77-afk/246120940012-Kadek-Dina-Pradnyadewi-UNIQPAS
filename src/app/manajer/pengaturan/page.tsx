@@ -91,34 +91,34 @@ export default function PengaturanPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#F5F5F5] p-4">
+    <main className="min-h-screen bg-white p-5 sm:p-8">
       <div className="max-w-3xl mx-auto">
         <div className="flex items-center justify-between">
-          <Link href="/manajer" className="text-sm text-gray-500">← Dashboard Manajer</Link>
+          <Link href="/manajer" className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#666666]">← Dashboard Manajer</Link>
           <LogoutButton />
         </div>
-        <h1 className="text-2xl font-bold text-[#14171F] mt-2 mb-1">Pengaturan Kebijakan</h1>
-        <p className="text-sm text-gray-600 mb-4">
+        <h1 className="text-[26px] leading-tight font-extrabold tracking-tight text-[#1B1B1B] mt-3 mb-2">Pengaturan Kebijakan</h1>
+        <p className="text-[13px] text-[#666666] mb-5">
           Pengaturan per gerai. Perubahan berlaku pada aksi berikutnya tanpa mengubah kode. Data simulasi.
         </p>
 
         <ManajerNav />
 
-        {error && <div className="bg-red-100 text-red-800 p-4 rounded-lg mb-4" role="alert">{error}</div>}
-        {message && <div className="bg-[#DDF1E4] text-[#1B6B3A] p-4 rounded-lg mb-4">{message}</div>}
+        {error && <div className="bg-white border border-[#D90000] text-[#D90000] text-[13px] font-semibold p-4 mb-4" role="alert">{error}</div>}
+        {message && <div className="bg-white border border-[#1B6B3A] text-[#1B6B3A] text-[13px] font-semibold p-4 mb-4">{message}</div>}
 
-        <div className="space-y-4">
+        <div className="space-y-5">
           {stores.map((s) => {
             const f = form[s.id] ?? {};
             return (
-              <section key={s.id} className="bg-white p-4 rounded-[14px] border border-[#E1E4EA]">
-                <h2 className="font-semibold text-[#14171F]">{s.name}</h2>
-                <p className="text-xs text-gray-500 mb-3">Gerai {s.code}</p>
+              <section key={s.id} className="bg-white p-5 border border-[#E0E0E0]">
+                <h2 className="text-[17px] font-bold text-[#1B1B1B]">{s.name}</h2>
+                <p className="text-[13px] text-[#666666] mb-4">Gerai {s.code}</p>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {FIELDS.map((field) => (
                     <div key={field.key}>
-                      <label htmlFor={`${field.key}-${s.id}`} className="block text-sm text-gray-600 mb-1">
+                      <label htmlFor={`${field.key}-${s.id}`} className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#666666] mb-2">
                         {field.label}
                       </label>
                       <input
@@ -129,9 +129,9 @@ export default function PengaturanPage() {
                         onChange={(e) =>
                           setForm({ ...form, [s.id]: { ...f, [field.key]: e.target.value } })
                         }
-                        className="w-full min-h-12 border border-[#E1E4EA] rounded-lg px-3"
+                        className="w-full min-h-12 border border-[#E0E0E0] px-3 text-[15px] text-[#1B1B1B] focus:outline-none focus:border-[#1B1B1B]"
                       />
-                      <p className="text-xs text-gray-500 mt-1">{field.hint}</p>
+                      <p className="text-[12px] text-[#666666] mt-2">{field.hint}</p>
                     </div>
                   ))}
                 </div>
@@ -140,7 +140,7 @@ export default function PengaturanPage() {
                   type="button"
                   disabled={busyId === s.id}
                   onClick={() => save(s.id)}
-                  className="mt-4 min-h-12 w-full bg-[#D90000] text-white rounded-lg font-medium disabled:opacity-50"
+                  className="mt-5 min-h-12 w-full px-4 bg-[#D90000] text-white text-[14px] font-semibold disabled:opacity-50"
                 >
                   {busyId === s.id ? "Menyimpan..." : `Simpan Pengaturan ${s.name}`}
                 </button>

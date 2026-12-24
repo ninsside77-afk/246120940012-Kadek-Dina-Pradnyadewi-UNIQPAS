@@ -31,8 +31,8 @@ const STATUS_CLS: Record<string, string> = {
   requested: "bg-[#FCEBC8] text-[#7A5200]",
   picked: "bg-[#FCEBC8] text-[#7A5200]",
   delivered: "bg-[#DDF1E4] text-[#1B6B3A]",
-  unavailable: "bg-[#E1E4EA] text-gray-700",
-  cancelled: "bg-[#E1E4EA] text-gray-600",
+  unavailable: "bg-[#E0E0E0] text-[#666666]",
+  cancelled: "bg-[#E0E0E0] text-[#666666]",
 };
 const STATUS_TEXT: Record<string, string> = {
   requested: "Diminta",
@@ -89,68 +89,68 @@ export default function RunnerPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#F5F5F5] p-4">
+    <main className="min-h-screen bg-white p-5 sm:p-8">
       <div className="max-w-2xl mx-auto">
         <div className="flex items-center justify-between">
-          <Link href="/" className="text-sm text-gray-500">← Beranda</Link>
+          <Link href="/" className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#666666]">← Beranda</Link>
           <LogoutButton />
         </div>
-        <h1 className="text-2xl font-bold text-[#14171F] mt-2">Panel Runner</h1>
-        <p className="text-sm text-gray-600 mb-6">
+        <h1 className="text-[26px] leading-tight font-extrabold tracking-tight text-[#1B1B1B] mt-3">Panel Runner</h1>
+        <p className="text-[13px] text-[#666666] mb-7">
           {data?.store.name || gerai} · Data simulasi · Diperbarui tiap 5 detik
         </p>
 
-        {error && <div className="bg-red-100 text-red-800 p-4 rounded-lg mb-4" role="alert">{error}</div>}
+        {error && <div className="bg-white border border-[#D90000] text-[#D90000] text-sm font-medium p-4 mb-4" role="alert">{error}</div>}
 
         <section className="mb-8">
-          <h2 className="text-sm font-medium text-gray-600 mb-2">
+          <h2 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#666666] mb-3">
             Tiket Aktif ({data?.active.length ?? 0})
           </h2>
           <div className="space-y-3">
             {data && data.active.length === 0 && (
-              <p className="bg-white p-4 rounded-[14px] border border-[#E1E4EA] text-sm text-gray-500">
+              <p className="bg-white p-5 border border-[#E0E0E0] text-[15px] text-[#666666]">
                 Belum ada tiket tukar aktif.
               </p>
             )}
             {data?.active.map((s) => (
-              <div key={s.id} className="bg-white p-4 rounded-[14px] border border-[#E1E4EA]">
+              <div key={s.id} className="bg-white p-4 border border-[#E0E0E0]">
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <p className="font-bold text-xl text-[#14171F]">{s.ticketNumber}</p>
-                    <p className="text-sm text-gray-600">Bilik {s.roomCode}</p>
+                    <p className="text-xl font-extrabold text-[#1B1B1B]">{s.ticketNumber}</p>
+                    <p className="text-[13px] text-[#666666]">Bilik {s.roomCode}</p>
                   </div>
-                  <span className={`text-xs px-2 py-1 rounded font-medium ${STATUS_CLS[s.status]}`}>
+                  <span className={`shrink-0 text-[10px] px-2 py-1 font-semibold uppercase tracking-[0.1em] ${STATUS_CLS[s.status]}`}>
                     {STATUS_TEXT[s.status]}
                   </span>
                 </div>
 
-                <div className="mt-3 text-sm space-y-1">
+                <div className="mt-3 text-[13px] space-y-2">
                   <p>
-                    <span className="text-gray-500">Produk asal:</span>{" "}
-                    <span className="font-medium">{s.productName}</span>{" "}
-                    <span className="text-gray-500">· rak {s.productRack}</span>
+                    <span className="text-[#666666]">Produk asal:</span>{" "}
+                    <span className="font-semibold text-[#1B1B1B]">{s.productName}</span>{" "}
+                    <span className="text-[#666666]">· rak {s.productRack}</span>
                   </p>
                   <p>
-                    <span className="text-gray-500">Tujuan:</span>{" "}
-                    <span className="font-medium">
+                    <span className="text-[#666666]">Tujuan:</span>{" "}
+                    <span className="font-semibold text-[#1B1B1B]">
                       {s.fromSize} → {s.toSize}, warna {s.toColor}
                     </span>
                   </p>
                   {s.toProductName && (
                     <p>
-                      <span className="text-gray-500">Ganti produk:</span>{" "}
-                      <span className="font-medium">{s.toProductName}</span>{" "}
-                      <span className="text-gray-500">· rak {s.toProductRack}</span>
+                      <span className="text-[#666666]">Ganti produk:</span>{" "}
+                      <span className="font-semibold text-[#1B1B1B]">{s.toProductName}</span>{" "}
+                      <span className="text-[#666666]">· rak {s.toProductRack}</span>
                     </p>
                   )}
                 </div>
 
-                <div className="mt-4 grid grid-cols-2 gap-2">
+                <div className="mt-4 grid grid-cols-2 gap-3">
                   {s.status === "requested" && (
                     <button
                       onClick={() => act(s.id, "pickup")}
                       disabled={busyId === s.id}
-                      className="min-h-12 bg-[#D90000] text-white rounded-lg font-medium disabled:opacity-60"
+                      className="min-h-12 py-2 bg-[#D90000] text-white text-[13px] font-semibold uppercase tracking-[0.1em] disabled:opacity-60"
                     >
                       {busyId === s.id ? "Memproses..." : "Ambil"}
                     </button>
@@ -159,7 +159,7 @@ export default function RunnerPage() {
                     <button
                       onClick={() => act(s.id, "deliver")}
                       disabled={busyId === s.id}
-                      className="min-h-12 bg-[#1B6B3A] text-white rounded-lg font-medium disabled:opacity-60"
+                      className="min-h-12 py-2 bg-[#D90000] text-white text-[13px] font-semibold uppercase tracking-[0.1em] disabled:opacity-60"
                     >
                       {busyId === s.id ? "Memproses..." : "Antar"}
                     </button>
@@ -167,7 +167,7 @@ export default function RunnerPage() {
                   <button
                     onClick={() => act(s.id, "unavailable")}
                     disabled={busyId === s.id}
-                    className="min-h-12 border border-[#E1E4EA] bg-white rounded-lg font-medium disabled:opacity-60"
+                    className="min-h-12 py-2 bg-white border border-[#1B1B1B] text-[#1B1B1B] text-[13px] font-semibold uppercase tracking-[0.1em] disabled:opacity-60"
                   >
                     Tidak tersedia
                   </button>
@@ -179,17 +179,17 @@ export default function RunnerPage() {
 
         {data && data.recent.length > 0 && (
           <section>
-            <h2 className="text-sm font-medium text-gray-600 mb-2">Terbaru</h2>
-            <div className="space-y-2">
+            <h2 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#666666] mb-3">Terbaru</h2>
+            <div className="space-y-3">
               {data.recent.map((s) => (
-                <div key={s.id} className="bg-white p-3 rounded-lg border border-[#E1E4EA]">
-                  <div className="flex items-center justify-between">
-                    <p className="font-medium">{s.ticketNumber} · {s.productName}</p>
-                    <span className={`text-xs px-2 py-1 rounded font-medium ${STATUS_CLS[s.status] || ""}`}>
+                <div key={s.id} className="bg-white p-4 border border-[#E0E0E0]">
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="font-semibold text-[#1B1B1B]">{s.ticketNumber} · {s.productName}</p>
+                    <span className={`shrink-0 text-[10px] px-2 py-1 font-semibold uppercase tracking-[0.1em] ${STATUS_CLS[s.status] || ""}`}>
                       {STATUS_TEXT[s.status] || s.status}
                     </span>
                   </div>
-                  <p className="text-xs text-gray-500 mt-1">
+                  <p className="text-[13px] text-[#666666] mt-1">
                     Bilik {s.roomCode} · {s.fromSize} → {s.toSize}, {s.toColor}
                   </p>
                 </div>

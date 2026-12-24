@@ -1,7 +1,13 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
+
+const GERAI_NAMES: Record<string, string> = {
+  "living-world": "Living World Denpasar",
+  "icon-bali": "Icon Bali Mall",
+  beachwalk: "Beachwalk",
+};
 
 type Ticket = {
   id: number;
@@ -17,6 +23,8 @@ type Ticket = {
 export default function AntreanPage() {
   const params = useParams<{ gerai: string }>();
   const gerai = params.gerai;
+  const geraiName = GERAI_NAMES[gerai] ?? gerai;
+  const router = useRouter();
   const [token, setToken] = useState<string | null>(null);
   const [ticket, setTicket] = useState<Ticket | null>(null);
   const [maxItems, setMaxItems] = useState(3);
@@ -59,6 +67,13 @@ export default function AntreanPage() {
     return () => clearInterval(id);
   }, [token, load]);
 
+  // Redirect ke halaman status jika tiket aktif sudah ada
+  useEffect(() => {
+    if (ticket && ["waiting", "called", "in_room"].includes(ticket.status)) {
+      router.replace(`/g/${gerai}/status`);
+    }
+  }, [ticket, gerai, router]);
+
   const take = async () => {
     if (!token) return;
     setBusy(true);
@@ -74,6 +89,7 @@ export default function AntreanPage() {
       else {
         setTicket(data.ticket);
         setMaxItems(data.maxItems ?? 3);
+        router.replace(`/g/${gerai}/status`);
       }
     } catch {
       setError("Tidak dapat terhubung ke server");
@@ -103,64 +119,38 @@ export default function AntreanPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#F5F5F5] p-4">
+    <main className="min-h-screen bg-white p-5 sm:p-8">
       <div className="max-w-md mx-auto">
-        <Link href="/" className="text-sm text-gray-500">← Beranda</Link>
-        <h1 className="text-2xl font-bold text-[#14171F] mt-2 mb-1">
+        <Link href="/" className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#666666]">← Beranda</Link>
+        <h1 className="text-[26px] leading-tight font-extrabold tracking-tight text-[#1B1B1B] mt-3 mb-2">
           Ambil Nomor Antrean
         </h1>
-        <p className="text-gray-600 mb-6 text-sm">Gerai: <span className="font-medium">{gerai}</span></p>
+        <p className="text-[13px] text-[#666666] mb-7">Gerai: <span className="font-semibold text-[#1B1B1B]">{geraiName}</span></p>
 
         {error && (
-          <div className="bg-red-100 text-red-800 p-4 rounded-lg mb-4" role="alert">{error}</div>
+          <div className="bg-white border border-[#D90000] text-[#D90000] text-sm font-medium p-4 mb-4" role="alert">{error}</div>
         )}
 
         {loading && (
-          <div className="bg-white p-6 rounded-[14px] border border-[#E1E4EA]">Memuat...</div>
+          <div className="bg-white p-6 border border-[#E0E0E0]">Memuat...</div>
         )}
 
         {!loading && !ticket && (
-          <div className="bg-white p-6 rounded-[14px] border border-[#E1E4EA] mb-4">
-            <p className="text-[#14171F] font-medium mb-2">Belum punya nomor antrean</p>
-            <p className="text-sm text-gray-600">
+          <div className="bg-white p-6 border border-[#E0E0E0] mb-5">
+            <p className="text-[17px] font-bold text-[#1B1B1B] mb-2">Belum punya nomor antrean</p>
+            <p className="text-[15px] leading-relaxed text-[#666666]">
               Tekan tombol di bawah untuk mengambil nomor. Kamu bisa memantau posisi dari HP sambil melihat-lihat.
             </p>
           </div>
         )}
 
-        {!loading && ticket && (
-          <div className="bg-white p-6 rounded-[14px] border border-[#E1E4EA] mb-4">
-            <p className="text-sm text-gray-600 mb-1">Nomor antrean kamu</p>
-            <p className="text-5xl font-bold text-[#D90000] tracking-tight">{ticket.number}</p>
-            <div className="mt-4 flex items-center gap-2">
-              <span className="text-xs px-2 py-1 rounded bg-[#FCEBC8] text-[#7A5200] font-medium">
-                {ticket.status === "waiting" ? "Menunggu" : ticket.status === "called" ? "Dipanggil" : "Di bilik"}
-              </span>
-            </div>
-            <div className="mt-4 grid grid-cols-2 gap-3 text-sm">
-              <div className="bg-[#F5F5F5] rounded-lg p-3">
-                <p className="text-gray-500">Posisi</p>
-                <p className="text-xl font-semibold">{ticket.status === "waiting" ? ticket.position : "-"}</p>
-              </div>
-              <div className="bg-[#F5F5F5] rounded-lg p-3">
-                <p className="text-gray-500">Estimasi</p>
-                <p className="text-xl font-semibold">{ticket.estimateMinutes} menit</p>
-              </div>
-            </div>
-            <Link
-              href={`/g/${gerai}/status`}
-              className="mt-4 flex items-center justify-center min-h-12 w-full bg-[#D90000] text-white rounded-lg font-medium"
-            >
-              Lihat Status Antrean
-            </Link>
-          </div>
-        )}
+
 
         {!loading && !ticket && (
           <button
             onClick={take}
             disabled={busy}
-            className="w-full min-h-12 bg-[#D90000] text-white rounded-lg font-medium hover:bg-[#BC0000] disabled:opacity-60"
+            className="w-full h-12 bg-[#D90000] text-white text-[13px] font-semibold uppercase tracking-[0.12em] hover:bg-[#BC0000] disabled:opacity-60"
           >
             {busy ? "Memproses..." : "Ambil Nomor Antrean"}
           </button>
@@ -170,13 +160,13 @@ export default function AntreanPage() {
           <button
             onClick={cancel}
             disabled={busy}
-            className="w-full min-h-12 border border-[#E1E4EA] bg-white rounded-lg font-medium text-[#14171F] disabled:opacity-60"
+            className="w-full h-12 bg-white border border-[#1B1B1B] text-[#1B1B1B] text-[13px] font-semibold uppercase tracking-[0.12em] disabled:opacity-60"
           >
             {busy ? "Memproses..." : "Batalkan Antrean"}
           </button>
         )}
 
-        <p className="mt-6 text-center text-sm text-gray-600">
+        <p className="mt-7 text-center text-[13px] text-[#666666]">
           Maksimal {maxItems} barang per sesi.
         </p>
       </div>

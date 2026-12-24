@@ -249,18 +249,18 @@ export default function KelolaPage() {
   const storeName = (id: number | null) => stores.find((s) => s.id === id)?.name ?? "-";
 
   return (
-    <main className="min-h-screen bg-[#F5F5F5] p-4">
+    <main className="min-h-screen bg-white p-5 sm:p-8">
       <div className="max-w-4xl mx-auto">
         <div className="flex items-center justify-between">
-          <Link href="/manajer" className="text-sm text-gray-500">← Dashboard Manajer</Link>
+          <Link href="/manajer" className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#666666]">← Dashboard Manajer</Link>
           <LogoutButton />
         </div>
-        <h1 className="text-2xl font-bold text-[#14171F] mt-2 mb-1">Kelola Data</h1>
-        <p className="text-sm text-gray-600 mb-4">Data simulasi. Semua validasi dilakukan di server.</p>
+        <h1 className="text-[26px] leading-tight font-extrabold tracking-tight text-[#1B1B1B] mt-3 mb-2">Kelola Data</h1>
+        <p className="text-[13px] text-[#666666] mb-5">Data simulasi. Semua validasi dilakukan di server.</p>
 
         <ManajerNav />
 
-        <div className="flex flex-wrap gap-2 mb-4">
+        <div className="flex flex-wrap gap-2 mb-6">
           {TABS.map((t) => (
             <button
               key={t.id}
@@ -269,8 +269,8 @@ export default function KelolaPage() {
                 setError(null);
                 setMessage(null);
               }}
-              className={`min-h-10 px-3 rounded-lg text-sm font-medium border ${
-                tab === t.id ? "bg-[#D90000] text-white border-[#D90000]" : "bg-white border-[#E1E4EA]"
+              className={`min-h-12 px-4 text-[13px] font-semibold uppercase tracking-[0.1em] border ${
+                tab === t.id ? "bg-[#D90000] text-white border-[#D90000]" : "bg-white text-[#1B1B1B] border-[#E0E0E0]"
               }`}
             >
               {t.label}
@@ -278,8 +278,8 @@ export default function KelolaPage() {
           ))}
         </div>
 
-        {error && <div className="bg-red-100 text-red-800 p-4 rounded-lg mb-4" role="alert">{error}</div>}
-        {message && <div className="bg-[#DDF1E4] text-[#1B6B3A] p-4 rounded-lg mb-4">{message}</div>}
+        {error && <div className="bg-white border border-[#D90000] text-[#D90000] text-[13px] font-semibold p-4 mb-4" role="alert">{error}</div>}
+        {message && <div className="bg-white border border-[#1B6B3A] text-[#1B6B3A] text-[13px] font-semibold p-4 mb-4">{message}</div>}
 
         {/* ================= GERAI ================= */}
         {tab === "gerai" && (
@@ -287,40 +287,40 @@ export default function KelolaPage() {
             {stores.map((s) => {
               const ed = storeEdit[s.id] ?? { code: s.code, name: s.name, city: s.city ?? "" };
               return (
-                <section key={s.id} className="bg-white p-4 rounded-[14px] border border-[#E1E4EA]">
-                  <div className="flex flex-wrap items-end gap-2">
+                <section key={s.id} className="bg-white p-5 border border-[#E0E0E0]">
+                  <div className="flex flex-wrap items-end gap-3">
                     <div>
-                      <label htmlFor={`store-code-${s.id}`} className="block text-xs text-gray-500 mb-1">Kode</label>
+                      <label htmlFor={`store-code-${s.id}`} className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#666666] mb-2">Kode</label>
                       <input
                         id={`store-code-${s.id}`}
                         value={ed.code}
                         onChange={(e) => setStoreEdit({ ...storeEdit, [s.id]: { ...ed, code: e.target.value } })}
-                        className="w-40 min-h-10 border border-[#E1E4EA] rounded px-2"
+                        className="w-40 min-h-10 border border-[#E0E0E0] px-2 text-[15px] text-[#1B1B1B] focus:outline-none focus:border-[#1B1B1B]"
                       />
                     </div>
                     <div>
-                      <label htmlFor={`store-name-${s.id}`} className="block text-xs text-gray-500 mb-1">Nama</label>
+                      <label htmlFor={`store-name-${s.id}`} className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#666666] mb-2">Nama</label>
                       <input
                         id={`store-name-${s.id}`}
                         value={ed.name}
                         onChange={(e) => setStoreEdit({ ...storeEdit, [s.id]: { ...ed, name: e.target.value } })}
-                        className="w-64 min-h-10 border border-[#E1E4EA] rounded px-2"
+                        className="w-64 min-h-10 border border-[#E0E0E0] px-2 text-[15px] text-[#1B1B1B] focus:outline-none focus:border-[#1B1B1B]"
                       />
                     </div>
                     <div>
-                      <label htmlFor={`store-city-${s.id}`} className="block text-xs text-gray-500 mb-1">Kota (label)</label>
+                      <label htmlFor={`store-city-${s.id}`} className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#666666] mb-2">Kota (label)</label>
                       <input
                         id={`store-city-${s.id}`}
                         value={ed.city}
                         onChange={(e) => setStoreEdit({ ...storeEdit, [s.id]: { ...ed, city: e.target.value } })}
-                        className="w-36 min-h-10 border border-[#E1E4EA] rounded px-2"
+                        className="w-36 min-h-10 border border-[#E0E0E0] px-2 text-[15px] text-[#1B1B1B] focus:outline-none focus:border-[#1B1B1B]"
                       />
                     </div>
                     <button
                       type="button"
                       disabled={busy}
                       onClick={() => saveStore(s.id)}
-                      className="min-h-10 px-3 rounded-lg bg-[#14171F] text-white text-sm font-medium disabled:opacity-50"
+                      className="min-h-12 px-4 bg-[#1B1B1B] text-white text-[13px] font-semibold uppercase tracking-[0.1em] disabled:opacity-50"
                     >
                       Simpan
                     </button>
@@ -328,56 +328,56 @@ export default function KelolaPage() {
                       type="button"
                       disabled={busy}
                       onClick={() => deleteStore(s.id, s.name)}
-                      className="min-h-10 px-3 rounded-lg border border-[#E1E4EA] text-sm font-medium disabled:opacity-50"
+                      className="min-h-12 px-4 bg-white border border-[#1B1B1B] text-[#1B1B1B] text-[13px] font-semibold uppercase tracking-[0.1em] disabled:opacity-50"
                     >
                       Hapus
                     </button>
                   </div>
-                  <p className="text-xs text-gray-500 mt-2">
+                  <p className="text-[13px] text-[#666666] mt-3">
                     {s.roomCount ?? 0} bilik · kode gerai dipakai di URL /g/{"{kode}"}/antrean
                   </p>
                 </section>
               );
             })}
 
-            <form onSubmit={addStore} className="bg-white p-4 rounded-[14px] border border-[#E1E4EA]">
-              <h2 className="font-semibold mb-3">Tambah Gerai</h2>
-              <div className="flex flex-wrap items-end gap-2">
+            <form onSubmit={addStore} className="bg-white p-5 border border-[#E0E0E0]">
+              <h2 className="text-[17px] font-bold text-[#1B1B1B] mb-3">Tambah Gerai</h2>
+              <div className="flex flex-wrap items-end gap-3">
                 <div>
-                  <label htmlFor="new-store-code" className="block text-xs text-gray-500 mb-1">Kode</label>
+                  <label htmlFor="new-store-code" className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#666666] mb-2">Kode</label>
                   <input
                     id="new-store-code"
                     required
                     value={newStore.code}
                     onChange={(e) => setNewStore({ ...newStore, code: e.target.value })}
                     placeholder="contoh: sanur"
-                    className="w-40 min-h-10 border border-[#E1E4EA] rounded px-2"
+                    className="w-40 min-h-10 border border-[#E0E0E0] px-2 text-[15px] text-[#1B1B1B] focus:outline-none focus:border-[#1B1B1B]"
                   />
                 </div>
                 <div>
-                  <label htmlFor="new-store-name" className="block text-xs text-gray-500 mb-1">Nama</label>
+                  <label htmlFor="new-store-name" className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#666666] mb-2">Nama</label>
                   <input
                     id="new-store-name"
                     required
                     value={newStore.name}
                     onChange={(e) => setNewStore({ ...newStore, name: e.target.value })}
                     placeholder="Nama gerai (simulasi)"
-                    className="w-64 min-h-10 border border-[#E1E4EA] rounded px-2"
+                    className="w-64 min-h-10 border border-[#E0E0E0] px-2 text-[15px] text-[#1B1B1B] focus:outline-none focus:border-[#1B1B1B]"
                   />
                 </div>
                 <div>
-                  <label htmlFor="new-store-city" className="block text-xs text-gray-500 mb-1">Kota (label)</label>
+                  <label htmlFor="new-store-city" className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#666666] mb-2">Kota (label)</label>
                   <input
                     id="new-store-city"
                     value={newStore.city}
                     onChange={(e) => setNewStore({ ...newStore, city: e.target.value })}
-                    className="w-36 min-h-10 border border-[#E1E4EA] rounded px-2"
+                    className="w-36 min-h-10 border border-[#E0E0E0] px-2 text-[15px] text-[#1B1B1B] focus:outline-none focus:border-[#1B1B1B]"
                   />
                 </div>
                 <button
                   type="submit"
                   disabled={busy}
-                  className="min-h-10 px-3 rounded-lg bg-[#D90000] text-white text-sm font-medium disabled:opacity-50"
+                  className="min-h-12 px-4 bg-[#D90000] text-white text-[13px] font-semibold uppercase tracking-[0.1em] disabled:opacity-50"
                 >
                   Tambah Gerai
                 </button>
@@ -390,32 +390,32 @@ export default function KelolaPage() {
         {tab === "bilik" && (
           <div className="space-y-6">
             {roomStores.map((s) => (
-              <section key={s.id} className="bg-white p-4 rounded-[14px] border border-[#E1E4EA]">
-                <h2 className="font-semibold text-[#14171F]">{s.name}</h2>
-                <p className="text-xs text-gray-500 mb-3">
+              <section key={s.id} className="bg-white p-5 border border-[#E0E0E0]">
+                <h2 className="text-[17px] font-bold text-[#1B1B1B]">{s.name}</h2>
+                <p className="text-[13px] text-[#666666] mb-4">
                   Gerai {s.code} · {s.rooms.length} bilik
                 </p>
 
                 <div className="space-y-2 mb-4">
                   {s.rooms.map((r) => (
-                    <div key={r.id} className="flex flex-wrap items-center gap-2 border border-[#E1E4EA] rounded-lg p-2">
-                      <span className="font-medium min-w-20">Bilik {r.code}</span>
-                      <span className="text-xs text-gray-500 min-w-20">
+                    <div key={r.id} className="flex flex-wrap items-center gap-3 border border-[#E0E0E0] p-3">
+                      <span className="font-semibold text-[#1B1B1B] min-w-20">Bilik {r.code}</span>
+                      <span className="text-[13px] text-[#666666] min-w-20">
                         {ROOM_STATUS_TEXT[r.status] ?? r.status}
                       </span>
-                      <label className="text-xs text-gray-500" htmlFor={`edit-room-${r.id}`}>Kode</label>
+                      <label className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#666666]" htmlFor={`edit-room-${r.id}`}>Kode</label>
                       <input
                         id={`edit-room-${r.id}`}
                         value={editRoomCodes[r.id] ?? r.code}
                         onChange={(e) => setEditRoomCodes({ ...editRoomCodes, [r.id]: e.target.value })}
                         inputMode="numeric"
-                        className="w-20 min-h-10 border border-[#E1E4EA] rounded px-2"
+                        className="w-20 min-h-10 border border-[#E0E0E0] px-2 text-[15px] text-[#1B1B1B] focus:outline-none focus:border-[#1B1B1B]"
                       />
                       <button
                         type="button"
                         disabled={busy}
                         onClick={() => saveRoom(r.id)}
-                        className="min-h-10 px-3 rounded-lg bg-[#14171F] text-white text-sm font-medium disabled:opacity-50"
+                        className="min-h-12 px-4 bg-[#1B1B1B] text-white text-[13px] font-semibold uppercase tracking-[0.1em] disabled:opacity-50"
                       >
                         Simpan
                       </button>
@@ -423,30 +423,30 @@ export default function KelolaPage() {
                         type="button"
                         disabled={busy}
                         onClick={() => deleteRoom(r.id, r.code)}
-                        className="min-h-10 px-3 rounded-lg border border-[#E1E4EA] text-sm font-medium disabled:opacity-50"
+                        className="min-h-12 px-4 bg-white border border-[#1B1B1B] text-[#1B1B1B] text-[13px] font-semibold uppercase tracking-[0.1em] disabled:opacity-50"
                       >
                         Hapus
                       </button>
                     </div>
                   ))}
-                  {s.rooms.length === 0 && <p className="text-sm text-gray-500">Belum ada bilik.</p>}
+                  {s.rooms.length === 0 && <p className="text-[13px] text-[#666666]">Belum ada bilik.</p>}
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2">
-                  <label htmlFor={`new-room-${s.id}`} className="text-sm text-gray-600">Tambah bilik nomor</label>
+                <div className="flex flex-wrap items-center gap-3">
+                  <label htmlFor={`new-room-${s.id}`} className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#666666]">Tambah bilik nomor</label>
                   <input
                     id={`new-room-${s.id}`}
                     value={newCodes[s.id] ?? ""}
                     onChange={(e) => setNewCodes({ ...newCodes, [s.id]: e.target.value })}
                     inputMode="numeric"
                     placeholder="1-12"
-                    className="w-24 min-h-10 border border-[#E1E4EA] rounded px-2"
+                    className="w-24 min-h-10 border border-[#E0E0E0] px-2 text-[15px] text-[#1B1B1B] focus:outline-none focus:border-[#1B1B1B]"
                   />
                   <button
                     type="button"
                     disabled={busy}
                     onClick={() => addRoom(s.id)}
-                    className="min-h-10 px-3 rounded-lg bg-[#D90000] text-white text-sm font-medium disabled:opacity-50"
+                    className="min-h-12 px-4 bg-[#D90000] text-white text-[13px] font-semibold uppercase tracking-[0.1em] disabled:opacity-50"
                   >
                     Tambah Bilik
                   </button>
@@ -462,39 +462,39 @@ export default function KelolaPage() {
             {products.map((p) => {
               const ed = productEdit[p.id] ?? { name: p.name, category: p.category ?? "", rackLocation: p.rackLocation ?? "" };
               return (
-                <div key={p.id} className="bg-white p-3 rounded-[14px] border border-[#E1E4EA] flex flex-wrap items-end gap-2">
+                <div key={p.id} className="bg-white p-5 border border-[#E0E0E0] flex flex-wrap items-end gap-3">
                   <div>
-                    <label htmlFor={`prod-name-${p.id}`} className="block text-xs text-gray-500 mb-1">Nama produk</label>
+                    <label htmlFor={`prod-name-${p.id}`} className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#666666] mb-2">Nama produk</label>
                     <input
                       id={`prod-name-${p.id}`}
                       value={ed.name}
                       onChange={(e) => setProductEdit({ ...productEdit, [p.id]: { ...ed, name: e.target.value } })}
-                      className="w-56 min-h-10 border border-[#E1E4EA] rounded px-2"
+                      className="w-56 min-h-10 border border-[#E0E0E0] px-2 text-[15px] text-[#1B1B1B] focus:outline-none focus:border-[#1B1B1B]"
                     />
                   </div>
                   <div>
-                    <label htmlFor={`prod-cat-${p.id}`} className="block text-xs text-gray-500 mb-1">Kategori</label>
+                    <label htmlFor={`prod-cat-${p.id}`} className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#666666] mb-2">Kategori</label>
                     <input
                       id={`prod-cat-${p.id}`}
                       value={ed.category}
                       onChange={(e) => setProductEdit({ ...productEdit, [p.id]: { ...ed, category: e.target.value } })}
-                      className="w-32 min-h-10 border border-[#E1E4EA] rounded px-2"
+                      className="w-32 min-h-10 border border-[#E0E0E0] px-2 text-[15px] text-[#1B1B1B] focus:outline-none focus:border-[#1B1B1B]"
                     />
                   </div>
                   <div>
-                    <label htmlFor={`prod-rack-${p.id}`} className="block text-xs text-gray-500 mb-1">Lokasi rak</label>
+                    <label htmlFor={`prod-rack-${p.id}`} className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#666666] mb-2">Lokasi rak</label>
                     <input
                       id={`prod-rack-${p.id}`}
                       value={ed.rackLocation}
                       onChange={(e) => setProductEdit({ ...productEdit, [p.id]: { ...ed, rackLocation: e.target.value } })}
-                      className="w-24 min-h-10 border border-[#E1E4EA] rounded px-2"
+                      className="w-24 min-h-10 border border-[#E0E0E0] px-2 text-[15px] text-[#1B1B1B] focus:outline-none focus:border-[#1B1B1B]"
                     />
                   </div>
                   <button
                     type="button"
                     disabled={busy}
                     onClick={() => saveProduct(p.id)}
-                    className="min-h-10 px-3 rounded-lg bg-[#14171F] text-white text-sm font-medium disabled:opacity-50"
+                    className="min-h-12 px-4 bg-[#1B1B1B] text-white text-[13px] font-semibold uppercase tracking-[0.1em] disabled:opacity-50"
                   >
                     Simpan
                   </button>
@@ -502,7 +502,7 @@ export default function KelolaPage() {
                     type="button"
                     disabled={busy}
                     onClick={() => deleteProduct(p.id, p.name)}
-                    className="min-h-10 px-3 rounded-lg border border-[#E1E4EA] text-sm font-medium disabled:opacity-50"
+                    className="min-h-12 px-4 bg-white border border-[#1B1B1B] text-[#1B1B1B] text-[13px] font-semibold uppercase tracking-[0.1em] disabled:opacity-50"
                   >
                     Hapus
                   </button>
@@ -510,42 +510,42 @@ export default function KelolaPage() {
               );
             })}
 
-            <form onSubmit={addProduct} className="bg-white p-4 rounded-[14px] border border-[#E1E4EA]">
-              <h2 className="font-semibold mb-3">Tambah Produk</h2>
-              <div className="flex flex-wrap items-end gap-2">
+            <form onSubmit={addProduct} className="bg-white p-5 border border-[#E0E0E0]">
+              <h2 className="text-[17px] font-bold text-[#1B1B1B] mb-3">Tambah Produk</h2>
+              <div className="flex flex-wrap items-end gap-3">
                 <div>
-                  <label htmlFor="new-prod-name" className="block text-xs text-gray-500 mb-1">Nama produk</label>
+                  <label htmlFor="new-prod-name" className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#666666] mb-2">Nama produk</label>
                   <input
                     id="new-prod-name"
                     required
                     value={newProduct.name}
                     onChange={(e) => setNewProduct({ ...newProduct, name: e.target.value })}
-                    className="w-56 min-h-10 border border-[#E1E4EA] rounded px-2"
+                    className="w-56 min-h-10 border border-[#E0E0E0] px-2 text-[15px] text-[#1B1B1B] focus:outline-none focus:border-[#1B1B1B]"
                   />
                 </div>
                 <div>
-                  <label htmlFor="new-prod-cat" className="block text-xs text-gray-500 mb-1">Kategori</label>
+                  <label htmlFor="new-prod-cat" className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#666666] mb-2">Kategori</label>
                   <input
                     id="new-prod-cat"
                     value={newProduct.category}
                     onChange={(e) => setNewProduct({ ...newProduct, category: e.target.value })}
-                    className="w-32 min-h-10 border border-[#E1E4EA] rounded px-2"
+                    className="w-32 min-h-10 border border-[#E0E0E0] px-2 text-[15px] text-[#1B1B1B] focus:outline-none focus:border-[#1B1B1B]"
                   />
                 </div>
                 <div>
-                  <label htmlFor="new-prod-rack" className="block text-xs text-gray-500 mb-1">Lokasi rak</label>
+                  <label htmlFor="new-prod-rack" className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#666666] mb-2">Lokasi rak</label>
                   <input
                     id="new-prod-rack"
                     value={newProduct.rackLocation}
                     onChange={(e) => setNewProduct({ ...newProduct, rackLocation: e.target.value })}
                     placeholder="A1"
-                    className="w-24 min-h-10 border border-[#E1E4EA] rounded px-2"
+                    className="w-24 min-h-10 border border-[#E0E0E0] px-2 text-[15px] text-[#1B1B1B] focus:outline-none focus:border-[#1B1B1B]"
                   />
                 </div>
                 <button
                   type="submit"
                   disabled={busy}
-                  className="min-h-10 px-3 rounded-lg bg-[#D90000] text-white text-sm font-medium disabled:opacity-50"
+                  className="min-h-12 px-4 bg-[#D90000] text-white text-[13px] font-semibold uppercase tracking-[0.1em] disabled:opacity-50"
                 >
                   Tambah Produk
                 </button>
@@ -567,46 +567,46 @@ export default function KelolaPage() {
               };
               const active = !!u.isActive;
               return (
-                <div key={u.id} className="bg-white p-3 rounded-[14px] border border-[#E1E4EA]">
-                  <div className="flex flex-wrap items-end gap-2">
+                <div key={u.id} className="bg-white p-5 border border-[#E0E0E0]">
+                  <div className="flex flex-wrap items-end gap-3">
                     <div>
-                      <label htmlFor={`user-name-${u.id}`} className="block text-xs text-gray-500 mb-1">Nama</label>
+                      <label htmlFor={`user-name-${u.id}`} className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#666666] mb-2">Nama</label>
                       <input
                         id={`user-name-${u.id}`}
                         value={ed.name}
                         onChange={(e) => setUserEdit({ ...userEdit, [u.id]: { ...ed, name: e.target.value } })}
-                        className="w-44 min-h-10 border border-[#E1E4EA] rounded px-2"
+                        className="w-44 min-h-10 border border-[#E0E0E0] px-2 text-[15px] text-[#1B1B1B] focus:outline-none focus:border-[#1B1B1B]"
                       />
                     </div>
                     <div>
-                      <label htmlFor={`user-email-${u.id}`} className="block text-xs text-gray-500 mb-1">Email</label>
+                      <label htmlFor={`user-email-${u.id}`} className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#666666] mb-2">Email</label>
                       <input
                         id={`user-email-${u.id}`}
                         type="email"
                         value={ed.email}
                         onChange={(e) => setUserEdit({ ...userEdit, [u.id]: { ...ed, email: e.target.value } })}
-                        className="w-56 min-h-10 border border-[#E1E4EA] rounded px-2"
+                        className="w-56 min-h-10 border border-[#E0E0E0] px-2 text-[15px] text-[#1B1B1B] focus:outline-none focus:border-[#1B1B1B]"
                       />
                     </div>
                     <div>
-                      <label htmlFor={`user-role-${u.id}`} className="block text-xs text-gray-500 mb-1">Role</label>
+                      <label htmlFor={`user-role-${u.id}`} className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#666666] mb-2">Role</label>
                       <select
                         id={`user-role-${u.id}`}
                         value={ed.role}
                         onChange={(e) => setUserEdit({ ...userEdit, [u.id]: { ...ed, role: e.target.value } })}
-                        className="min-h-10 border border-[#E1E4EA] rounded px-2 bg-white"
+                        className="min-h-10 border border-[#E0E0E0] px-2 text-[15px] text-[#1B1B1B] focus:outline-none focus:border-[#1B1B1B] bg-white"
                       >
                         <option value="staff">Staf</option>
                         <option value="runner">Runner</option>
                       </select>
                     </div>
                     <div>
-                      <label htmlFor={`user-store-${u.id}`} className="block text-xs text-gray-500 mb-1">Gerai</label>
+                      <label htmlFor={`user-store-${u.id}`} className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#666666] mb-2">Gerai</label>
                       <select
                         id={`user-store-${u.id}`}
                         value={ed.storeId}
                         onChange={(e) => setUserEdit({ ...userEdit, [u.id]: { ...ed, storeId: e.target.value } })}
-                        className="min-h-10 border border-[#E1E4EA] rounded px-2 bg-white"
+                        className="min-h-10 border border-[#E0E0E0] px-2 text-[15px] text-[#1B1B1B] focus:outline-none focus:border-[#1B1B1B] bg-white"
                       >
                         <option value="">Pilih gerai</option>
                         {stores.map((s) => (
@@ -615,28 +615,28 @@ export default function KelolaPage() {
                       </select>
                     </div>
                     <div>
-                      <label htmlFor={`user-pass-${u.id}`} className="block text-xs text-gray-500 mb-1">Kata sandi baru (opsional)</label>
+                      <label htmlFor={`user-pass-${u.id}`} className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#666666] mb-2">Kata sandi baru (opsional)</label>
                       <input
                         id={`user-pass-${u.id}`}
                         type="password"
                         value={ed.password}
                         onChange={(e) => setUserEdit({ ...userEdit, [u.id]: { ...ed, password: e.target.value } })}
                         placeholder="kosong = tetap"
-                        className="w-36 min-h-10 border border-[#E1E4EA] rounded px-2"
+                        className="w-36 min-h-10 border border-[#E0E0E0] px-2 text-[15px] text-[#1B1B1B] focus:outline-none focus:border-[#1B1B1B]"
                       />
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-2 mt-2">
-                    <span className={`text-xs px-2 py-1 rounded font-medium ${active ? "bg-[#DDF1E4] text-[#1B6B3A]" : "bg-[#E1E4EA] text-gray-600"}`}>
+                  <div className="flex flex-wrap items-center gap-3 mt-3">
+                    <span className={`text-[10px] px-2 py-1 font-semibold uppercase tracking-[0.1em] ${active ? "bg-[#DDF1E4] text-[#1B6B3A]" : "bg-[#E0E0E0] text-[#666666]"}`}>
                       {active ? "Aktif" : "Nonaktif"}
                     </span>
-                    <span className="text-xs text-gray-500">Gerai saat ini: {storeName(u.storeId)}</span>
+                    <span className="text-[13px] text-[#666666]">Gerai saat ini: {storeName(u.storeId)}</span>
                     <button
                       type="button"
                       disabled={busy}
                       onClick={() => saveUser(u.id)}
-                      className="min-h-10 px-3 rounded-lg bg-[#14171F] text-white text-sm font-medium disabled:opacity-50"
+                      className="min-h-12 px-4 bg-[#1B1B1B] text-white text-[13px] font-semibold uppercase tracking-[0.1em] disabled:opacity-50"
                     >
                       Simpan
                     </button>
@@ -644,7 +644,7 @@ export default function KelolaPage() {
                       type="button"
                       disabled={busy}
                       onClick={() => toggleUser(u)}
-                      className="min-h-10 px-3 rounded-lg border border-[#E1E4EA] text-sm font-medium disabled:opacity-50"
+                      className="min-h-12 px-4 bg-white border border-[#1B1B1B] text-[#1B1B1B] text-[13px] font-semibold uppercase tracking-[0.1em] disabled:opacity-50"
                     >
                       {active ? "Nonaktifkan" : "Aktifkan"}
                     </button>
@@ -652,7 +652,7 @@ export default function KelolaPage() {
                       type="button"
                       disabled={busy}
                       onClick={() => deleteUser(u)}
-                      className="min-h-10 px-3 rounded-lg border border-[#E1E4EA] text-sm font-medium disabled:opacity-50"
+                      className="min-h-12 px-4 bg-white border border-[#1B1B1B] text-[#1B1B1B] text-[13px] font-semibold uppercase tracking-[0.1em] disabled:opacity-50"
                     >
                       Hapus
                     </button>
@@ -661,21 +661,21 @@ export default function KelolaPage() {
               );
             })}
 
-            <form onSubmit={addUser} className="bg-white p-4 rounded-[14px] border border-[#E1E4EA]">
-              <h2 className="font-semibold mb-3">Tambah Akun Staf / Runner</h2>
-              <div className="flex flex-wrap items-end gap-2">
+            <form onSubmit={addUser} className="bg-white p-5 border border-[#E0E0E0]">
+              <h2 className="text-[17px] font-bold text-[#1B1B1B] mb-3">Tambah Akun Staf / Runner</h2>
+              <div className="flex flex-wrap items-end gap-3">
                 <div>
-                  <label htmlFor="new-user-name" className="block text-xs text-gray-500 mb-1">Nama</label>
+                  <label htmlFor="new-user-name" className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#666666] mb-2">Nama</label>
                   <input
                     id="new-user-name"
                     required
                     value={newUser.name}
                     onChange={(e) => setNewUser({ ...newUser, name: e.target.value })}
-                    className="w-44 min-h-10 border border-[#E1E4EA] rounded px-2"
+                    className="w-44 min-h-10 border border-[#E0E0E0] px-2 text-[15px] text-[#1B1B1B] focus:outline-none focus:border-[#1B1B1B]"
                   />
                 </div>
                 <div>
-                  <label htmlFor="new-user-email" className="block text-xs text-gray-500 mb-1">Email</label>
+                  <label htmlFor="new-user-email" className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#666666] mb-2">Email</label>
                   <input
                     id="new-user-email"
                     required
@@ -683,11 +683,11 @@ export default function KelolaPage() {
                     value={newUser.email}
                     onChange={(e) => setNewUser({ ...newUser, email: e.target.value })}
                     placeholder="nama@contoh.test"
-                    className="w-56 min-h-10 border border-[#E1E4EA] rounded px-2"
+                    className="w-56 min-h-10 border border-[#E0E0E0] px-2 text-[15px] text-[#1B1B1B] focus:outline-none focus:border-[#1B1B1B]"
                   />
                 </div>
                 <div>
-                  <label htmlFor="new-user-password" className="block text-xs text-gray-500 mb-1">Kata sandi</label>
+                  <label htmlFor="new-user-password" className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#666666] mb-2">Kata sandi</label>
                   <input
                     id="new-user-password"
                     required
@@ -695,29 +695,29 @@ export default function KelolaPage() {
                     minLength={6}
                     value={newUser.password}
                     onChange={(e) => setNewUser({ ...newUser, password: e.target.value })}
-                    className="w-36 min-h-10 border border-[#E1E4EA] rounded px-2"
+                    className="w-36 min-h-10 border border-[#E0E0E0] px-2 text-[15px] text-[#1B1B1B] focus:outline-none focus:border-[#1B1B1B]"
                   />
                 </div>
                 <div>
-                  <label htmlFor="new-user-role" className="block text-xs text-gray-500 mb-1">Role</label>
+                  <label htmlFor="new-user-role" className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#666666] mb-2">Role</label>
                   <select
                     id="new-user-role"
                     value={newUser.role}
                     onChange={(e) => setNewUser({ ...newUser, role: e.target.value })}
-                    className="min-h-10 border border-[#E1E4EA] rounded px-2 bg-white"
+                    className="min-h-10 border border-[#E0E0E0] px-2 text-[15px] text-[#1B1B1B] focus:outline-none focus:border-[#1B1B1B] bg-white"
                   >
                     <option value="staff">Staf</option>
                     <option value="runner">Runner</option>
                   </select>
                 </div>
                 <div>
-                  <label htmlFor="new-user-store" className="block text-xs text-gray-500 mb-1">Gerai</label>
+                  <label htmlFor="new-user-store" className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#666666] mb-2">Gerai</label>
                   <select
                     id="new-user-store"
                     required
                     value={newUser.storeId}
                     onChange={(e) => setNewUser({ ...newUser, storeId: e.target.value })}
-                    className="min-h-10 border border-[#E1E4EA] rounded px-2 bg-white"
+                    className="min-h-10 border border-[#E0E0E0] px-2 text-[15px] text-[#1B1B1B] focus:outline-none focus:border-[#1B1B1B] bg-white"
                   >
                     <option value="">Pilih gerai</option>
                     {stores.map((s) => (
@@ -728,7 +728,7 @@ export default function KelolaPage() {
                 <button
                   type="submit"
                   disabled={busy}
-                  className="min-h-10 px-3 rounded-lg bg-[#D90000] text-white text-sm font-medium disabled:opacity-50"
+                  className="min-h-12 px-4 bg-[#D90000] text-white text-[13px] font-semibold uppercase tracking-[0.1em] disabled:opacity-50"
                 >
                   Tambah Akun
                 </button>

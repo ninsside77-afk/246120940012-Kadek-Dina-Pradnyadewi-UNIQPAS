@@ -34,19 +34,21 @@ export default function LoginPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#F5F5F5] p-4">
+    <main className="min-h-screen bg-white p-5 sm:p-8">
       <div className="max-w-md mx-auto">
-        <h1 className="text-2xl font-bold text-[#14171F] mb-6">Masuk tim toko</h1>
+        <h1 className="text-[28px] leading-tight font-extrabold tracking-tight text-[#1B1B1B] mb-8">
+          Masuk tim toko
+        </h1>
 
         {error && (
-          <div className="bg-red-100 text-red-800 p-4 rounded mb-4" role="alert">
+          <div className="bg-white border border-[#D90000] text-[#D90000] text-sm font-medium p-4 mb-4" role="alert">
             {error}
           </div>
         )}
 
-        <form onSubmit={handleLogin} className="space-y-4">
+        <form onSubmit={handleLogin} className="space-y-5">
           <div>
-            <label htmlFor="email" className="block text-sm font-medium text-[#14171F] mb-2">
+            <label htmlFor="email" className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#666666] mb-2">
               Email
             </label>
             <input
@@ -55,12 +57,12 @@ export default function LoginPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
-              className="w-full min-h-12 border border-[#E1E4EA] rounded-lg px-3 py-2 focus:outline-none focus:border-[#D90000]"
+              className="w-full h-12 border border-[#E0E0E0] bg-white px-4 text-[15px] text-[#1B1B1B] placeholder:text-[#9A9A9A] focus:outline-none focus:border-[#1B1B1B] focus:ring-2 focus:ring-[#E0E0E0]"
               placeholder="staf-lw@contoh.test"
             />
           </div>
           <div>
-            <label htmlFor="password" className="block text-sm font-medium text-[#14171F] mb-2">
+            <label htmlFor="password" className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#666666] mb-2">
               Kata Sandi
             </label>
             <input
@@ -69,14 +71,14 @@ export default function LoginPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
-              className="w-full min-h-12 border border-[#E1E4EA] rounded-lg px-3 py-2 focus:outline-none focus:border-[#D90000]"
+              className="w-full h-12 border border-[#E0E0E0] bg-white px-4 text-[15px] text-[#1B1B1B] placeholder:text-[#9A9A9A] focus:outline-none focus:border-[#1B1B1B] focus:ring-2 focus:ring-[#E0E0E0]"
               placeholder="demo1234"
             />
           </div>
           <button
             type="submit"
             disabled={loading}
-            className="w-full min-h-12 bg-[#D90000] text-white rounded-lg font-medium hover:bg-[#BC0000] disabled:opacity-60"
+            className="w-full h-12 bg-[#D90000] text-white text-[13px] font-semibold uppercase tracking-[0.12em] hover:bg-[#BC0000] disabled:opacity-60"
           >
             {loading ? "Memeriksa..." : "Masuk"}
           </button>

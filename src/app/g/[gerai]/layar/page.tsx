@@ -35,35 +35,35 @@ export default function LayarPage() {
   }, [load]);
 
   return (
-    <main className="min-h-screen bg-white p-6">
+    <main className="min-h-screen bg-white p-5 sm:p-8">
       <div className="max-w-5xl mx-auto">
-        <p className="text-sm font-medium text-gray-500 uppercase tracking-wide">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#666666]">
           Layar Antrean · {data?.store.name || gerai}
         </p>
 
-        {error && <p className="mt-4 text-red-700">{error}</p>}
+        {error && <p className="mt-5 text-[15px] font-semibold text-[#D90000]">{error}</p>}
 
-        <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
-          <div className="text-center border border-[#E1E4EA] rounded-2xl p-6">
-            <p className="text-lg text-gray-500 mb-2">SEDANG DIPANGGIL</p>
+        <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+          <div className="text-center border-2 border-[#1B1B1B] p-5 sm:p-8">
+            <p className="text-[13px] font-semibold uppercase tracking-[0.18em] text-[#666666] mb-3">SEDANG DIPANGGIL</p>
             {data?.current ? (
               <>
-                <p className="text-[140px] leading-none font-extrabold text-[#D90000] tracking-tight">
+                <p className="text-[80px] sm:text-[112px] md:text-[140px] leading-none font-extrabold text-[#D90000] tracking-tight whitespace-nowrap">
                   {data.current.number}
                 </p>
-                <p className="text-3xl font-bold text-[#14171F] mt-4">Bilik {data.current.roomCode}</p>
+                <p className="text-2xl sm:text-3xl font-extrabold text-[#1B1B1B] mt-4">Bilik {data.current.roomCode}</p>
               </>
             ) : (
-              <p className="text-4xl font-bold text-gray-300 py-16">-</p>
+              <p className="text-4xl font-bold text-[#E0E0E0] py-16">-</p>
             )}
           </div>
 
           <div>
-            <p className="text-lg text-gray-500 mb-3">BERIKUTNYA</p>
+            <p className="text-[13px] font-semibold uppercase tracking-[0.18em] text-[#666666] mb-3">BERIKUTNYA</p>
             <div className="grid grid-cols-3 gap-3">
               {[0, 1, 2].map((i) => (
-                <div key={i} className="border border-[#E1E4EA] rounded-xl p-4 text-center">
-                  <p className="text-4xl font-bold text-[#14171F]">
+                <div key={i} className="border border-[#E0E0E0] p-4 text-center">
+                  <p className="text-2xl sm:text-4xl font-extrabold text-[#1B1B1B] whitespace-nowrap">
                     {data?.nextThree[i]?.number ?? "-"}
                   </p>
                 </div>
@@ -72,7 +72,7 @@ export default function LayarPage() {
           </div>
         </div>
 
-        <p className="mt-6 text-sm text-gray-500">Diperbarui otomatis setiap 5 detik.</p>
+        <p className="mt-8 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#666666]">Diperbarui otomatis setiap 5 detik.</p>
       </div>
     </main>
   );

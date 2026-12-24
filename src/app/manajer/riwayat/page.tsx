@@ -52,16 +52,16 @@ const TICKET_STATUS: Record<string, { text: string; cls: string }> = {
   called: { text: "Dipanggil", cls: "bg-[#FCEBC8] text-[#7A5200]" },
   in_room: { text: "Di bilik", cls: "bg-[#DDF1E4] text-[#1B6B3A]" },
   done: { text: "Selesai", cls: "bg-[#DDF1E4] text-[#1B6B3A]" },
-  no_show: { text: "Tidak datang", cls: "bg-[#E1E4EA] text-gray-600" },
-  cancelled: { text: "Dibatalkan", cls: "bg-[#E1E4EA] text-gray-600" },
+  no_show: { text: "Tidak datang", cls: "bg-[#E0E0E0] text-[#666666]" },
+  cancelled: { text: "Dibatalkan", cls: "bg-[#E0E0E0] text-[#666666]" },
 };
 
 const SWAP_STATUS: Record<string, { text: string; cls: string }> = {
   requested: { text: "Diminta", cls: "bg-[#FCEBC8] text-[#7A5200]" },
   picked: { text: "Diambil", cls: "bg-[#FCEBC8] text-[#7A5200]" },
   delivered: { text: "Diantar", cls: "bg-[#DDF1E4] text-[#1B6B3A]" },
-  unavailable: { text: "Tidak tersedia", cls: "bg-[#E1E4EA] text-gray-700" },
-  cancelled: { text: "Dibatalkan", cls: "bg-[#E1E4EA] text-gray-600" },
+  unavailable: { text: "Tidak tersedia", cls: "bg-[#E0E0E0] text-[#666666]" },
+  cancelled: { text: "Dibatalkan", cls: "bg-[#E0E0E0] text-[#666666]" },
 };
 
 function time(iso: string | null): string {
@@ -108,35 +108,35 @@ export default function RiwayatPage() {
   }, [load]);
 
   return (
-    <main className="min-h-screen bg-[#F5F5F5] p-4">
+    <main className="min-h-screen bg-white p-5 sm:p-8">
       <div className="max-w-5xl mx-auto">
         <div className="flex items-center justify-between">
-          <Link href="/manajer" className="text-sm text-gray-500">← Dashboard Manajer</Link>
+          <Link href="/manajer" className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#666666]">← Dashboard Manajer</Link>
           <LogoutButton />
         </div>
-        <h1 className="text-2xl font-bold text-[#14171F] mt-2 mb-1">Riwayat Harian</h1>
-        <p className="text-sm text-gray-600 mb-4">Data simulasi · Daftar antrean dan tiket tukar per tanggal dan gerai</p>
+        <h1 className="text-[26px] leading-tight font-extrabold tracking-tight text-[#1B1B1B] mt-3 mb-2">Riwayat Harian</h1>
+        <p className="text-[13px] text-[#666666] mb-5">Data simulasi · Daftar antrean dan tiket tukar per tanggal dan gerai</p>
 
         <ManajerNav />
 
-        <div className="bg-white p-4 rounded-[14px] border border-[#E1E4EA] mb-4 flex flex-wrap items-end gap-3">
+        <div className="bg-white p-5 border border-[#E0E0E0] mb-5 flex flex-wrap items-end gap-4">
           <div>
-            <label htmlFor="hist-date" className="block text-xs text-gray-500 mb-1">Tanggal</label>
+            <label htmlFor="hist-date" className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#666666] mb-2">Tanggal</label>
             <input
               id="hist-date"
               type="date"
               value={date}
               onChange={(e) => setDate(e.target.value || today)}
-              className="min-h-12 border border-[#E1E4EA] rounded-lg px-3"
+              className="min-h-12 border border-[#E0E0E0] px-3 text-[15px] text-[#1B1B1B] focus:outline-none focus:border-[#1B1B1B]"
             />
           </div>
           <div>
-            <label htmlFor="hist-store" className="block text-xs text-gray-500 mb-1">Gerai</label>
+            <label htmlFor="hist-store" className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#666666] mb-2">Gerai</label>
             <select
               id="hist-store"
               value={store}
               onChange={(e) => setStore(e.target.value)}
-              className="min-h-12 border border-[#E1E4EA] rounded-lg px-3 bg-white"
+              className="min-h-12 border border-[#E0E0E0] px-3 bg-white text-[15px] text-[#1B1B1B] focus:outline-none focus:border-[#1B1B1B]"
             >
               <option value="all">Semua gerai</option>
               {(data?.stores ?? []).map((s) => (
@@ -144,21 +144,21 @@ export default function RiwayatPage() {
               ))}
             </select>
           </div>
-          {loading && <span className="text-sm text-gray-500">Memuat...</span>}
+          {loading && <span className="text-[13px] text-[#666666]">Memuat...</span>}
         </div>
 
-        {error && <div className="bg-red-100 text-red-800 p-4 rounded-lg mb-4" role="alert">{error}</div>}
+        {error && <div className="bg-white border border-[#D90000] text-[#D90000] text-[13px] font-semibold p-4 mb-4" role="alert">{error}</div>}
 
         {data && (
           <div className="space-y-6">
-            <section className="bg-white p-4 rounded-[14px] border border-[#E1E4EA]">
-              <h2 className="font-semibold text-[#14171F] mb-3">Daftar Antrean ({data.tickets.length})</h2>
+            <section className="bg-white p-5 border border-[#E0E0E0]">
+              <h2 className="text-[17px] font-bold text-[#1B1B1B] mb-4">Daftar Antrean ({data.tickets.length})</h2>
               {data.tickets.length === 0 ? (
-                <p className="text-sm text-gray-500">Tidak ada antrean pada tanggal dan gerai ini.</p>
+                <p className="text-[13px] text-[#666666]">Tidak ada antrean pada tanggal dan gerai ini.</p>
               ) : (
                 <div className="overflow-x-auto">
-                  <table className="w-full min-w-[860px] text-sm text-left">
-                    <thead className="text-xs text-gray-500 border-b border-[#E1E4EA]">
+                  <table className="w-full min-w-[860px] text-[13px] text-left">
+                    <thead className="text-[10px] font-semibold uppercase tracking-[0.1em] text-[#666666] border-b border-[#1B1B1B]">
                       <tr>
                         <th className="py-2 pr-3">Nomor</th>
                         <th className="py-2 pr-3">Gerai</th>
@@ -174,13 +174,13 @@ export default function RiwayatPage() {
                     </thead>
                     <tbody>
                       {data.tickets.map((t) => {
-                        const st = TICKET_STATUS[t.status] ?? { text: t.status, cls: "bg-[#E1E4EA] text-gray-600" };
+                        const st = TICKET_STATUS[t.status] ?? { text: t.status, cls: "bg-[#E0E0E0] text-[#666666]" };
                         return (
-                          <tr key={t.id} className="border-b border-[#E1E4EA] last:border-b-0">
-                            <td className="py-2 pr-3 font-medium">{t.number}</td>
+                          <tr key={t.id} className="border-b border-[#E0E0E0] last:border-b-0">
+                            <td className="py-2 pr-3 font-semibold text-[#1B1B1B]">{t.number}</td>
                             <td className="py-2 pr-3">{t.storeName}</td>
                             <td className="py-2 pr-3">
-                              <span className={`text-xs px-2 py-1 rounded font-medium ${st.cls}`}>{st.text}</span>
+                              <span className={`text-[10px] px-2 py-1 font-semibold uppercase tracking-[0.08em] ${st.cls}`}>{st.text}</span>
                             </td>
                             <td className="py-2 pr-3">{t.itemCount}</td>
                             <td className="py-2 pr-3">{t.roomCode ? `Bilik ${t.roomCode}` : "-"}</td>
@@ -198,14 +198,14 @@ export default function RiwayatPage() {
               )}
             </section>
 
-            <section className="bg-white p-4 rounded-[14px] border border-[#E1E4EA]">
-              <h2 className="font-semibold text-[#14171F] mb-3">Daftar Tiket Tukar ({data.swaps.length})</h2>
+            <section className="bg-white p-5 border border-[#E0E0E0]">
+              <h2 className="text-[17px] font-bold text-[#1B1B1B] mb-4">Daftar Tiket Tukar ({data.swaps.length})</h2>
               {data.swaps.length === 0 ? (
-                <p className="text-sm text-gray-500">Tidak ada tiket tukar pada tanggal dan gerai ini.</p>
+                <p className="text-[13px] text-[#666666]">Tidak ada tiket tukar pada tanggal dan gerai ini.</p>
               ) : (
                 <div className="overflow-x-auto">
-                  <table className="w-full min-w-[980px] text-sm text-left">
-                    <thead className="text-xs text-gray-500 border-b border-[#E1E4EA]">
+                  <table className="w-full min-w-[980px] text-[13px] text-left">
+                    <thead className="text-[10px] font-semibold uppercase tracking-[0.1em] text-[#666666] border-b border-[#1B1B1B]">
                       <tr>
                         <th className="py-2 pr-3">No. Antrean</th>
                         <th className="py-2 pr-3">Gerai</th>
@@ -221,21 +221,21 @@ export default function RiwayatPage() {
                     </thead>
                     <tbody>
                       {data.swaps.map((s) => {
-                        const st = SWAP_STATUS[s.status] ?? { text: s.status, cls: "bg-[#E1E4EA] text-gray-600" };
+                        const st = SWAP_STATUS[s.status] ?? { text: s.status, cls: "bg-[#E0E0E0] text-[#666666]" };
                         return (
-                          <tr key={s.id} className="border-b border-[#E1E4EA] last:border-b-0">
-                            <td className="py-2 pr-3 font-medium">{s.ticketNumber}</td>
+                          <tr key={s.id} className="border-b border-[#E0E0E0] last:border-b-0">
+                            <td className="py-2 pr-3 font-semibold text-[#1B1B1B]">{s.ticketNumber}</td>
                             <td className="py-2 pr-3">{s.storeName}</td>
                             <td className="py-2 pr-3">{s.roomCode ? `Bilik ${s.roomCode}` : "-"}</td>
                             <td className="py-2 pr-3">
-                              {s.productName} <span className="text-gray-500">(rak {s.productRack})</span>
+                              {s.productName} <span className="text-[#666666]">(rak {s.productRack})</span>
                             </td>
                             <td className="py-2 pr-3">
                               {s.fromSize} → {s.toSize}, {s.toColor}
                               {s.toProductName ? ` · ganti: ${s.toProductName}` : ""}
                             </td>
                             <td className="py-2 pr-3">
-                              <span className={`text-xs px-2 py-1 rounded font-medium ${st.cls}`}>{st.text}</span>
+                              <span className={`text-[10px] px-2 py-1 font-semibold uppercase tracking-[0.08em] ${st.cls}`}>{st.text}</span>
                             </td>
                             <td className="py-2 pr-3">{s.runnerName ?? "-"}</td>
                             <td className="py-2 pr-3">{time(s.requestedAt)}</td>
@@ -250,7 +250,7 @@ export default function RiwayatPage() {
               )}
             </section>
 
-            <p className="text-center text-xs text-gray-500">Data simulasi — bukan data operasional nyata.</p>
+            <p className="text-center text-[11px] font-semibold uppercase tracking-[0.14em] text-[#666666]">Data simulasi — bukan data operasional nyata.</p>
           </div>
         )}
       </div>

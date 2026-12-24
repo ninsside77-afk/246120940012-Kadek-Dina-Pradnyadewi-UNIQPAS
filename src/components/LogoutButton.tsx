@@ -10,7 +10,7 @@ export default function LogoutButton() {
         router.replace("/login");
         router.refresh();
       }}
-      className="text-sm text-gray-600 underline"
+      className="inline-flex min-h-12 items-center text-[11px] font-semibold uppercase tracking-[0.14em] text-[#666666] hover:text-[#1B1B1B]"
     >
       Keluar
     </button>

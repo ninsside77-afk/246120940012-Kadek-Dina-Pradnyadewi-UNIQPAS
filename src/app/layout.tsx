@@ -8,8 +8,9 @@ const outfit = Outfit({
   variable: "--font-outfit",
 });
 
-const bodyClass = outfit.variable + " min-h-full flex-col bg-[#F5F5F5]";
-const headingClass = outfit.className + " font-bold text-lg text-[#14171F]";
+const bodyClass = outfit.variable + " min-h-full flex-col bg-white text-[#1B1B1B]";
+const headingClass =
+  outfit.className + " text-[17px] leading-none font-extrabold tracking-tight text-[#1B1B1B]";
 
 export const metadata: Metadata = {
   title: "UNIQ PAS",
@@ -21,15 +22,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="id" className="h-full antialiased">
       <body className={bodyClass}>
         <div>
-          <header className="bg-white border-b border-[#E1E4EA]">
-            <div className="max-w-4xl mx-auto px-4 h-16 flex items-center justify-between">
+          <header className="bg-white border-b border-[#E0E0E0]">
+            <div className="max-w-4xl mx-auto px-5 h-14 flex items-center justify-between">
               <h1 className={headingClass}>
-  <span>UNIQ</span>
-  <span className="bg-[#D90000] text-white px-2 py-0.5 rounded-full ml-1 relative">
-    PAS
-    <span className="absolute -left-1 top-1/2 -translate-y-1/2 w-1 h-1 bg-white rounded-full"></span>
-  </span>
-</h1>
+                <span>UNIQ</span>
+                <span className="bg-[#D90000] text-white px-2 py-0.5 ml-1 relative">
+                  PAS
+                  <span className="absolute -left-1 top-1/2 -translate-y-1/2 w-1 h-1 bg-white"></span>
+                </span>
+              </h1>
             </div>
           </header>
           <main className="flex-1">{children}</main>

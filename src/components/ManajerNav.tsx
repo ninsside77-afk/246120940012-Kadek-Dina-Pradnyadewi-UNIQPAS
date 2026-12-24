@@ -13,15 +13,15 @@ const LINKS = [
 export default function ManajerNav() {
   const pathname = usePathname();
   return (
-    <nav className="flex flex-wrap gap-2 mb-4" aria-label="Navigasi manajer">
+    <nav className="flex flex-wrap gap-2 mb-6" aria-label="Navigasi manajer">
       {LINKS.map((l) => {
         const active = pathname === l.href;
         return (
           <Link
             key={l.href}
             href={l.href}
-            className={`min-h-10 px-3 flex items-center rounded-lg text-sm font-medium border ${
-              active ? "bg-[#14171F] text-white border-[#14171F]" : "bg-white text-[#14171F] border-[#E1E4EA]"
+            className={`min-h-12 px-4 flex items-center text-[13px] font-semibold uppercase tracking-[0.1em] border ${
+              active ? "bg-[#D90000] text-white border-[#D90000]" : "bg-white text-[#1B1B1B] border-[#E0E0E0]"
             }`}
           >
             {l.label}
