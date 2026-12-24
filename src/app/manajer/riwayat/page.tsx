@@ -60,7 +60,7 @@ const SWAP_STATUS: Record<string, { text: string; cls: string }> = {
   requested: { text: "Diminta", cls: "bg-[#FCEBC8] text-[#7A5200]" },
   picked: { text: "Diambil", cls: "bg-[#FCEBC8] text-[#7A5200]" },
   delivered: { text: "Diantar", cls: "bg-[#DDF1E4] text-[#1B6B3A]" },
-  unavailable: { text: "Tidak tersedia", cls: "bg-[#E0E0E0] text-[#666666]" },
+  unavailable: { text: "Tidak tersedia", cls: "bg-[#E0E0E0] text-[#666666] whitespace-nowrap" },
   cancelled: { text: "Dibatalkan", cls: "bg-[#E0E0E0] text-[#666666]" },
 };
 
@@ -119,7 +119,7 @@ export default function RiwayatPage() {
 
         <ManajerNav />
 
-        <div className="bg-white p-5 border border-[#E0E0E0] mb-5 flex flex-wrap items-end gap-4">
+        <div className="bg-white p-4 border border-[#E0E0E0] mb-4 flex flex-wrap items-end gap-3">
           <div>
             <label htmlFor="hist-date" className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#666666] mb-2">Tanggal</label>
             <input
@@ -151,8 +151,8 @@ export default function RiwayatPage() {
 
         {data && (
           <div className="space-y-6">
-            <section className="bg-white p-5 border border-[#E0E0E0]">
-              <h2 className="text-[17px] font-bold text-[#1B1B1B] mb-4">Daftar Antrean ({data.tickets.length})</h2>
+            <section className="bg-white p-4 border border-[#E0E0E0]">
+              <h2 className="text-[17px] font-bold text-[#1B1B1B] mb-3">Daftar Antrean ({data.tickets.length})</h2>
               {data.tickets.length === 0 ? (
                 <p className="text-[13px] text-[#666666]">Tidak ada antrean pada tanggal dan gerai ini.</p>
               ) : (
@@ -198,7 +198,7 @@ export default function RiwayatPage() {
               )}
             </section>
 
-            <section className="bg-white p-5 border border-[#E0E0E0]">
+            <section className="bg-white p-4 border border-[#E0E0E0]">
               <h2 className="text-[17px] font-bold text-[#1B1B1B] mb-4">Daftar Tiket Tukar ({data.swaps.length})</h2>
               {data.swaps.length === 0 ? (
                 <p className="text-[13px] text-[#666666]">Tidak ada tiket tukar pada tanggal dan gerai ini.</p>

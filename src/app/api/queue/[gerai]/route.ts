@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { asc, desc, eq } from "drizzle-orm";
 import { db } from "@/db";
 import { products, queueTickets, rooms, settings, stores, swapRequests } from "@/db/schema";
-import { expireNoShows } from "@/lib/queue";
+import { expireNoShows, expireOldTickets } from "@/lib/queue";
 import { jakartaDateKey, nextTicketNumber, ticketNumberValue } from "@/lib/jakarta";
 
 type Params = { params: Promise<{ gerai: string }> };
@@ -129,6 +129,7 @@ export async function GET(request: Request, { params }: Params) {
   if (!store) return NextResponse.json({ error: "Gerai tidak ditemukan" }, { status: 404 });
 
   await expireNoShows(store.id);
+  await expireOldTickets(store.id);
   const token = new URL(request.url).searchParams.get("token");
   const data = await buildStatus(store.id, token);
   return NextResponse.json(data);
@@ -145,6 +146,7 @@ export async function POST(request: Request, { params }: Params) {
   if (!token) return NextResponse.json({ error: "Token perangkat tidak valid" }, { status: 400 });
 
   await expireNoShows(store.id);
+  await expireOldTickets(store.id);
 
   if (action === "take") {
     const allTickets = await db
