@@ -6,22 +6,23 @@ Prototipe web antrean virtual dan tiket tukar fitting room (studi kasus: tiga ge
 
 - **Next.js 16** (App Router) + React 19 + TypeScript
 - **Tailwind CSS v4** (via `@tailwindcss/turbopack`)
-- **Drizzle ORM** + **better-sqlite3** (SQLite lokal)
+- **Drizzle ORM** + **@neondatabase/serverless** (Neon Postgres, driver `neon-http`)
 - Autentikasi sederhana: sesi cookie httpOnly + kata sandi di-hash (scrypt)
 - Pembaruan status: polling 5 detik (tanpa realtime)
 
-**Kenapa Drizzle?** Lebih ringan dan sederhana: skema dan query ditulis dalam TypeScript, tanpa langkah generate client seperti Prisma. Skema memakai kolom teks biasa (tanpa tipe enum khusus database) sehingga mudah dipindah ke Postgres dengan mengganti koneksi di `src/db/index.ts` dan `drizzle.config.ts`.
+**Kenapa Drizzle?** Lebih ringan dan sederhana: skema dan query ditulis dalam TypeScript, tanpa langkah generate client seperti Prisma. Skema memakai kolom teks biasa (tanpa tipe enum khusus database) sehingga tetap mudah dirawat di Postgres.
 
 ## Prasyarat
 
 - Node.js 20.9 atau lebih baru (disarankan 22/24) dan npm.
+- Database Neon Postgres. Salin `.env.example` menjadi `.env`, lalu isi `DATABASE_URL` dengan connection string Postgres dari Neon. Jangan commit file `.env`.
 
 ## Menjalankan di Lokal (dari folder baru)
 
 ```powershell
-cd C:\Users\DINA\Documents\uas-uniqulo
 npm install
-npm run db:seed   # membuat dev.db + data simulasi 7 hari
+# Salin .env.example menjadi .env, lalu isi DATABASE_URL (Neon Postgres)
+npm run db:seed   # menjalankan migrasi + mengisi data simulasi 7 hari jika database kosong
 npm run dev
 ```
 
@@ -35,14 +36,14 @@ npm run start
 ```
 
 Catatan:
-- `npm run db:seed` **menghapus `dev.db` lalu membuat ulang** tabel dan data simulasi 7 hari (termasuk riwayat 7 hari, antrean aktif hari ini, dan contoh tiket tukar).
-- Lokasi database default `./dev.db`. Bisa diubah lewat `DATABASE_URL` di `.env` (lihat `.env.example`).
-- File migrasi SQL ada di `drizzle/` dan dijalankan otomatis oleh skrip seed.
-- Tidak perlu konfigurasi rahasia apa pun untuk menjalankan lokal.
+- `DATABASE_URL` di `.env` berisi connection string Postgres (Neon). `.env` dimuat otomatis oleh Next.js; `drizzle.config.ts` memuatnya dengan `process.loadEnvFile()`; skrip seed dijalankan dengan `node --env-file=.env`.
+- `npm run db:seed` menjalankan migrasi Postgres di `drizzle/` lalu mengisi data simulasi 7 hari (termasuk riwayat 7 hari, antrean aktif hari ini, dan contoh tiket tukar) **hanya jika database masih kosong**. Seed tidak pernah menghapus data; jika database sudah berisi data, seed dilewati.
+- `npm run db:migrate` hanya menjalankan migrasi tanpa seed.
+- Kata sandi akun demo saat seed diambil dari `SEED_MANAGER_PASSWORD` (manajer) dan `SEED_STAFF_PASSWORD` (staf & runner); jika tidak diisi, default `demo1234`.
 
 ## Akun Demo
 
-Semua kata sandi: `demo1234`
+Kata sandi default: `demo1234` (dapat diubah lewat `SEED_MANAGER_PASSWORD` / `SEED_STAFF_PASSWORD` sebelum menjalankan seed).
 
 | Peran | Email | Gerai |
 |---|---|---|
@@ -101,11 +102,11 @@ src/
     api/staff/[gerai]/route.ts     # aksi staf
     api/manajer/*                  # dashboard, riwayat, gerai, bilik, produk, akun, pengaturan
     api/auth/login|logout/route.ts
-  db/schema.ts, db/index.ts        # skema Drizzle + koneksi SQLite
+  db/schema.ts, db/index.ts        # skema Drizzle (pg-core) + koneksi Neon Postgres
   lib/auth.ts, lib/queue.ts, lib/jakarta.ts, lib/room-code.ts, lib/manager-auth.ts
   middleware.ts                    # pembatasan akses per role & gerai
-scripts/seed.mjs                   # seed data simulasi
-drizzle/                           # migrasi SQL
+scripts/seed.mjs                   # seed data simulasi (hanya jika database kosong)
+drizzle/                           # migrasi SQL Postgres
 ```
 
 ## Pengujian
@@ -120,12 +121,12 @@ Instalasi dari folder baru (`npm install`, `npm run db:seed`, `npm run build`, `
 
 ## Deploy (Opsional)
 
-Deploy ke Vercel belum dilakukan karena membutuhkan akun Vercel + database Postgres (misalnya Neon) dan keputusan pemilik proyek. Jika ingin deploy nanti:
-1. Buat database Postgres (Neon) dan isi `DATABASE_URL` di environment Vercel.
-2. Sesuaikan `src/db/index.ts` dan `drizzle.config.ts` ke driver Postgres (`drizzle-orm/postgres-js` + `postgres`), lalu buat migrasi untuk Postgres.
-3. Deploy repo ke Vercel dan jalankan seed sekali.
+Aplikasi sudah memakai Neon Postgres, jadi siap di-deploy ke Vercel:
+1. Hubungkan repo GitHub ke Vercel, lalu sambungkan database Neon dan pastikan `DATABASE_URL` tersedia di environment Vercel (opsional: `SEED_MANAGER_PASSWORD` dan `SEED_STAFF_PASSWORD`).
+2. Jalankan migrasi dan seed sekali ke database tersebut: `npm run db:migrate` lalu `npm run db:seed` (dengan `.env` yang berisi `DATABASE_URL`).
+3. Deploy.
 
-Karena semua kolom status memakai teks biasa (bukan tipe enum khusus SQLite), skema mudah dipindahkan ke Postgres.
+Karena semua kolom status memakai teks biasa (bukan tipe enum khusus database), skema tetap sederhana dan portabel.
 
 ## Catatan
 

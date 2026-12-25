@@ -1,8 +1,13 @@
-import { sqliteTable, text, integer, uniqueIndex } from "drizzle-orm/sqlite-core";
+import { sql } from "drizzle-orm";
+import { integer, pgTable, serial, text, uniqueIndex } from "drizzle-orm/pg-core";
+
+// Default waktu dalam format ISO UTC (kolom tanggal disimpan sebagai teks)
+const isoNow = () =>
+  sql`to_char(CURRENT_TIMESTAMP AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"')`;
 
 // Stores (toko)
-export const stores = sqliteTable("stores", {
-  id: integer("id").primaryKey({ autoIncrement: true }),
+export const stores = pgTable("stores", {
+  id: serial("id").primaryKey(),
   code: text("code").notNull(),
   name: text("name").notNull(),
   city: text("city"),
@@ -10,10 +15,10 @@ export const stores = sqliteTable("stores", {
 
 // Rooms (bilik fitting room)
 // code = nomor bilik (angka 1..12), unik per gerai
-export const rooms = sqliteTable(
+export const rooms = pgTable(
   "rooms",
   {
-    id: integer("id").primaryKey({ autoIncrement: true }),
+    id: serial("id").primaryKey(),
     storeId: integer("store_id")
       .notNull()
       .references(() => stores.id),
@@ -24,8 +29,8 @@ export const rooms = sqliteTable(
 );
 
 // Users (staf, runner, manajer)
-export const users = sqliteTable("users", {
-  id: integer("id").primaryKey({ autoIncrement: true }),
+export const users = pgTable("users", {
+  id: serial("id").primaryKey(),
   name: text("name").notNull(),
   email: text("email").notNull().unique(),
   passwordHash: text("password_hash").notNull(),
@@ -35,8 +40,8 @@ export const users = sqliteTable("users", {
 });
 
 // Settings (pengaturan per toko)
-export const settings = sqliteTable("settings", {
-  id: integer("id").primaryKey({ autoIncrement: true }),
+export const settings = pgTable("settings", {
+  id: serial("id").primaryKey(),
   storeId: integer("store_id")
     .notNull()
     .references(() => stores.id),
@@ -47,8 +52,8 @@ export const settings = sqliteTable("settings", {
 });
 
 // Queue tickets (nomor antrean)
-export const queueTickets = sqliteTable("queue_tickets", {
-  id: integer("id").primaryKey({ autoIncrement: true }),
+export const queueTickets = pgTable("queue_tickets", {
+  id: serial("id").primaryKey(),
   storeId: integer("store_id")
     .notNull()
     .references(() => stores.id),
@@ -58,23 +63,23 @@ export const queueTickets = sqliteTable("queue_tickets", {
   source: text("source").default("self"), // self, staff
   deviceToken: text("device_token"),
   itemCount: integer("item_count").default(0),
-  createdAt: text("created_at").default("CURRENT_TIMESTAMP"),
+  createdAt: text("created_at").default(isoNow()),
   calledAt: text("called_at"),
   enteredAt: text("entered_at"),
   finishedAt: text("finished_at"),
 });
 
 // Products
-export const products = sqliteTable("products", {
-  id: integer("id").primaryKey({ autoIncrement: true }),
+export const products = pgTable("products", {
+  id: serial("id").primaryKey(),
   name: text("name").notNull(),
   category: text("category"),
   rackLocation: text("rack_location"),
 });
 
 // Swap requests (tukar barang)
-export const swapRequests = sqliteTable("swap_requests", {
-  id: integer("id").primaryKey({ autoIncrement: true }),
+export const swapRequests = pgTable("swap_requests", {
+  id: serial("id").primaryKey(),
   ticketId: integer("ticket_id")
     .notNull()
     .references(() => queueTickets.id),
@@ -86,7 +91,7 @@ export const swapRequests = sqliteTable("swap_requests", {
   note: text("note"),
   runnerId: integer("runner_id").references(() => users.id),
   status: text("status").default("requested"), // requested, picked, delivered, unavailable, cancelled
-  requestedAt: text("requested_at").default("CURRENT_TIMESTAMP"),
+  requestedAt: text("requested_at").default(isoNow()),
   pickedAt: text("picked_at"),
   deliveredAt: text("delivered_at"),
 });
