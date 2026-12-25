@@ -12,7 +12,7 @@ export async function POST(request: Request, { params }: Params) {
   const store = storeRows[0];
   if (!store) return NextResponse.json({ error: "Gerai tidak ditemukan" }, { status: 404 });
 
-  const body = await request.json().catch(() => ({}));
+  const body = await request.json().catch(() => ({ }));
   const token = String(body.token || "").trim();
   const action = String(body.action || "create");
   if (!token) return NextResponse.json({ error: "Token perangkat tidak valid" }, { status: 400 });
@@ -100,15 +100,46 @@ export async function POST(request: Request, { params }: Params) {
     );
   }
 
-  // Tolak permintaan yang sama persis (produk asal dan ukuran asal sama) dengan permintaan aktif lain
-  const duplicate = activeSwaps.find(
-    (s) =>
-      s.productId === productId &&
-      String(s.fromSize || "").trim().toLowerCase() === fromSize.toLowerCase()
-  );
+  // Tolak permintaan yang sama persis
+  // Cek hanya swap dengan status requested atau picked
+  let duplicate = false;
+  for (const s of activeSwaps) {
+    // Cek productId
+    if (s.productId !== productId) continue;
+    
+    // Cek fromSize
+    if (String(s.fromSize || "").trim().toLowerCase() !== fromSize.toLowerCase()) continue;
+    
+    // Cek toSize
+    if (String(s.toSize || "").trim().toLowerCase() !== toSize.toLowerCase()) continue;
+    
+    // Cek toColor
+    if (String(s.toColor || "").trim().toLowerCase() !== toColor.toLowerCase()) continue;
+    
+    // Cek toProductId dengan aturan khusus:
+    // - Jika toProductId baru kosong/null, maka existing toProductId juga harus kosong/null
+    // - Jika toProductId baru ada, maka existing toProductId harus sama persis
+    const newIsEmpty = toProductId === null;
+    const existingIsEmpty = s.toProductId === null;
+    
+    if (newIsEmpty && existingIsEmpty) {
+      // Kedua kosong - dianggap duplicate
+      duplicate = true;
+      break;
+    } else if (!newIsEmpty && !existingIsEmpty) {
+      // Kedya ada, cek kesamaan nilai
+      if (s.toProductId !== toProductId) continue;
+      duplicate = true;
+      break;
+    } else {
+      // Satu kosong satu tidak - lanjut ke swap berikutnya
+      continue;
+    }
+  }
+
   if (duplicate) {
     return NextResponse.json(
-      { error: "Permintaan yang sama persis sudah ada (produk asal dan ukuran asal sama)" },
+      { error: "Permintaan yang sama masih diproses" },
       { status: 409 }
     );
   }
