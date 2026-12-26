@@ -44,11 +44,11 @@ export default function LayarPage() {
         {error && <p className="mt-5 text-[15px] font-semibold text-[#D90000]">{error}</p>}
 
         <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
-          <div className="text-center border-2 border-[#1B1B1B] p-5 sm:p-8">
+          <div className="w-full text-center border-2 border-[#1B1B1B] p-5 sm:p-8">
             <p className="text-[13px] font-semibold uppercase tracking-[0.18em] text-[#666666] mb-3">SEDANG DIPANGGIL</p>
             {data?.current ? (
               <>
-                <p className="text-[80px] sm:text-[112px] md:text-[140px] leading-none font-extrabold text-[#D90000] tracking-tight whitespace-nowrap">
+                <p className="w-full text-center text-[clamp(3rem,18vw,6rem)] leading-none font-extrabold text-[#D90000] tracking-tight whitespace-nowrap">
                   {data.current.number}
                 </p>
                 <p className="text-2xl sm:text-3xl font-extrabold text-[#1B1B1B] mt-4">Bilik {data.current.roomCode}</p>
